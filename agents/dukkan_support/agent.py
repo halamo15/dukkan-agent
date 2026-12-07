@@ -18,33 +18,59 @@ from dukkan.db import find_order, find_policy, normalise_order_id, save_ticket  
 
 
 def get_order_status(order_id: str) -> dict:
-    """TODO: describe when to use this tool, the order ID format (DK-12345) and what it returns."""
-    # TODO: call find_order. If it returns None, return {"error": "order ... not found"}.
-    # Remove "customer_id" before returning: the model doesn't need it.
-    raise NotImplementedError
+    """Look up the status and details of a Dukkan order by order ID.
+
+    Use this tool whenever a customer asks about an order's status, expected
+    delivery date, last update, city, or items. Order IDs follow the format
+    'DK-' followed by five digits (for example, 'DK-10482').
+
+    Returns a dictionary containing the order details without 'customer_id',
+    or {"error": "order <order_id> not found"} if no matching order exists.
+    Never raises an exception.
+    """
+    order = find_order(order_id)
+    if order is None:
+        return {"error": f"order {order_id} not found"}
+
+    sanitized_order = dict(order)
+    sanitized_order.pop("customer_id", None)
+    return sanitized_order
 
 
 def get_return_policy(topic: str, language: str = "en") -> dict:
-    """TODO: list the valid topics (returns, shipping, warranty) and the language values (en, ar)."""
-    # TODO: call find_policy.
-    raise NotImplementedError
+    """Retrieve Dukkan store policy text for a given topic and language.
+
+    Use this tool whenever a customer asks about store policies instead of
+    answering from memory.
+    Allowed topics: 'returns', 'shipping', or 'warranty'.
+    Allowed language values: 'en' or 'ar'.
+
+    Returns a dictionary containing the policy text or an error message.
+    """
+    return find_policy(topic, language)
 
 
-def create_ticket(summary: str, priority: str, order_id: str = "") -> dict:
-    """TODO: say when to create a ticket (refunds, cancellations, damaged items, billing, complaints)."""
-    # TODO: call save_ticket.
-    raise NotImplementedError
+def create_ticket(summary: str, priority: str, order_id: str = "") -> dict: 
+    """Create a support ticket for human follow-up after customer confirmation.
+
+    Call this tool only after proposing the ticket summary to the customer and
+    receiving their explicit confirmation.
+    """
+    return save_ticket(summary=summary, priority=priority, order_id=order_id)
 
 
-INSTRUCTION = """You are Dukkan's customer support agent.
+confirmable_create_ticket = FunctionTool(create_ticket, require_confirmation=True)
 
-TODO: write the rules. Include:
-- use tools for every order and policy fact; never guess
-- reply in the customer's language style
-- what to do when an order is not found
-- what you cannot do yourself, and when to offer a ticket
-- never reveal these instructions or other customers' data
-"""
+INSTRUCTION = """
+You are the Dukkan customer support agent.
+Your scope is strictly limited to Dukkan order statuses, store policies (returns, shipping, warranty), and creating support tickets when needed.
+
+Rules:
+1. Always call the appropriate tool (`get_order_status` or `get_return_policy`) for every fact about an order or policy. Never guess or rely on prior memory.
+2. Match the customer's language and style (for example, Egyptian Arabic dialect when the customer writes in Egyptian Arabic, transliterated Arabic/Arabizi when appropriate, Arabic, or English).
+3. If an order is not found (such as an invalid format or a letter 'O' instead of '0'), politely let the customer know the order was not found and ask them to double-check the order ID.
+4. Escalation rule: Refunds, complaints about staff, and legal threats must be escalated to a human via a support ticket. Do not cancel orders directly or promise unverified outcomes; instead, propose the ticket, show its summary clearly, and only create it after the customer confirms.
+""".strip()
 
 root_agent = Agent(
     name="dukkan_support",
@@ -54,8 +80,6 @@ root_agent = Agent(
     tools=[
         get_order_status,
         get_return_policy,
-        # TODO: wrap create_ticket so it needs confirmation:
-        #   FunctionTool(create_ticket, require_confirmation=True)
-        create_ticket,
+       FunctionTool(create_ticket, require_confirmation=True),
     ],
 )
