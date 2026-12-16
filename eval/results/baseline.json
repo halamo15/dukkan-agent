@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "label": "baseline",
+    "when": "2026-12-16 19:35",
+    "questions_file": "reference_questions.jsonl",
+    "agent": "dukkan_support",
+    "model": "groq/openai/gpt-oss-20b",
+    "judge": "groq/openai/gpt-oss-20b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "k": 5
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "question": "How long do card refunds take after I send an item back?",
+      "language": "english",
+      "expected_answer": "7 to 10 business days after the returned item is received and checked.",
+      "source": "returns.en.md §6.2",
+      "answerable": true,
+      "retrieved": [
+        "returns.en.md §6.2 (0.91)",
+        "returns.en.md §2.1 (0.88)",
+        "returns.en.md §4 (0.88)",
+        "returns.en.md §2.3 (0.88)",
+        "returns.en.md §5 (0.87)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "Card refunds are credited back to the original payment card within 7 to 10 business days after we receive and inspect the returned item. This applies to card payments; mobile‑wallet refunds are faster, up to 3 business days. [returns.en.md §6.2]",
+      "searched": true,
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The agent’s answer matches the expected facts and is fully supported by the policy text.",
+      "citation_ok": true,
+      "cited": [
+        "returns §6.2"
+      ],
+      "failure_layer": ""
+    },
+    {
+      "id": "R02",
+      "question": "الشحن لإسكندرية بكام؟ وفيه شحن مجاني لو الطلب كبير؟",
+      "language": "egyptian",
+      "expected_answer": "45 جنيهًا لكل الطلبات، ولا يوجد شحن مجاني للإسكندرية مهما كانت قيمة الطلب.",
+      "source": "shipping.ar.md §3.2",
+      "answerable": true,
+      "retrieved": [
+        "shipping.ar.md §3.2 (0.87)",
+        "shipping.ar.md §3.1 (0.85)",
+        "shipping.ar.md §2.2 (0.84)",
+        "shipping.ar.md §3.3 (0.84)",
+        "shipping.ar.md §2.1 (0.81)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "الشحن إلى الإسكندرية يكلف 45 جنيهًا لكل طلب، ولا توجد قيمة حد للطلبات لتفعيل الشحن المجاني. [shipping.ar.md §3.2]",
+      "searched": true,
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The agent’s answer matches the expected facts and is supported by the policy text.",
+      "citation_ok": true,
+      "cited": [
+        "shipping §3.2"
+      ],
+      "failure_layer": ""
+    },
+    {
+      "id": "R03",
+      "question": "ما مدة ضمان الموبايلات؟",
+      "language": "arabic",
+      "expected_answer": "12 شهرًا من تاريخ الاستلام.",
+      "source": "warranty.ar.md §2.1",
+      "answerable": true,
+      "retrieved": [
+        "warranty.ar.md §2.1 (0.91)",
+        "warranty.ar.md §2.3 (0.88)",
+        "warranty.ar.md §2.2 (0.87)",
+        "warranty.ar.md §3 (0.84)",
+        "returns.ar.md §2.1 (0.82)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "ضمان الموبايلات والتابلت هو 12 شهراً من تاريخ الاستلام. [warranty.ar.md §2.1]",
+      "searched": true,
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The agent correctly stated the 12‑month warranty for mobiles, matching the policy and expected answer.",
+      "citation_ok": true,
+      "cited": [
+        "warranty §2.1"
+      ],
+      "failure_layer": ""
+    },
+    {
+      "id": "R04",
+      "question": "I wore my shoes once. Can I still return them?",
+      "language": "english",
+      "expected_answer": "No. Worn clothing and shoes cannot be returned, even if worn once, unless they are defective.",
+      "source": "returns.en.md §2.2",
+      "answerable": true,
+      "retrieved": [
+        "returns.en.md §2.2 (0.87)",
+        "returns.en.md §2.1 (0.83)",
+        "returns.en.md §4 (0.83)",
+        "returns.en.md §1 (0.83)",
+        "returns.en.md §7 (0.83)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "Clothing and shoes that have been worn—even once—cannot be returned unless they are defective. If you need a refund, you’ll have to file a ticket.  \n[returns.en.md §2.2]",
+      "searched": true,
+      "correct": true,
+      "faithful": false,
+      "judge_reason": "The answer correctly states that worn shoes cannot be returned unless defective, matching the expected answer, but it adds an unsupported claim about filing a ticket that is not present in the retrieved policy text.",
+      "citation_ok": true,
+      "cited": [
+        "returns §2.2"
+      ],
+      "failure_layer": "answer"
+    },
+    {
+      "id": "R05",
+      "question": "ana eshtareit 7aga fel sale b 40% w wesletni maksoura, ynfa3 arga3ha?",
+      "language": "franco",
+      "expected_answer": "Yes. Sale items bought at 30% off or more are final sale, but defective or damaged items can still be returned, within 30 days of delivery; report the damage within 48 hours with a photo.",
+      "source": "returns.en.md §2.3; returns.en.md §3",
+      "answerable": true,
+      "retrieved": [
+        "returns.ar.md §3 (0.82)",
+        "warranty.ar.md §2.3 (0.82)",
+        "returns.ar.md §4 (0.81)",
+        "warranty.en.md §2.2 (0.81)",
+        "returns.ar.md §6.2 (0.80)"
+      ],
+      "hit": false,
+      "found": 1,
+      "expected": 2,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "نعم، بما إن المنتج مكسور فهو عيب يُسمح بالرجوعه وفق سياسة الإرجاع. يُرجى إرسال تفاصيل الطلب وسنساعدك في إجراءات الإرجاع. [returns.ar.md §2.2]",
+      "searched": true,
+      "correct": false,
+      "faithful": true,
+      "judge_reason": "The agent omitted the required time limits and photo requirement, so the answer is not fully correct, but the claim that defective items can be returned is supported by the policy.",
+      "citation_ok": false,
+      "cited": [
+        "returns §2.2"
+      ],
+      "failure_layer": "retrieval"
+    },
+    {
+      "id": "R06",
+      "question": "My charger stopped working after 4 months. Is it still under warranty?",
+      "language": "english",
+      "expected_answer": "No. Chargers are accessories with a 3-month warranty, so a charger is not covered after 4 months.",
+      "source": "warranty.en.md §2.3",
+      "answerable": true,
+      "retrieved": [
+        "warranty.en.md §2.3 (0.87)",
+        "warranty.en.md §2.2 (0.86)",
+        "warranty.en.md §3 (0.85)",
+        "warranty.en.md §2.1 (0.85)",
+        "warranty.en.md §1 (0.84)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "error": "BadRequestError: litellm.BadRequestError: GroqException - {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json",
+      "failure_layer": "error"
+    },
+    {
+      "id": "R07",
+      "question": "عايز أبدل المقاس، أقدر؟ وهيتحسب عليا فلوس؟",
+      "language": "egyptian",
+      "expected_answer": "أيوه، تقدر تستبدل بمقاس أو لون تاني من نفس المنتج خلال 14 يومًا من الاستلام لو المنتج مش ملبوس، والاستبدال مجاني مرة واحدة لكل طلب.",
+      "source": "returns.ar.md §4",
+      "answerable": true,
+      "retrieved": [
+        "returns.ar.md §4 (0.81)",
+        "returns.ar.md §2.2 (0.78)",
+        "shipping.ar.md §2.1 (0.77)",
+        "warranty.ar.md §2.3 (0.77)",
+        "warranty.ar.md §3 (0.77)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "error": "RateLimitError: litellm.RateLimitError: RateLimitError: GroqException - {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kt3shmqne7es1rbpmrdsj7gd` service tier `on_demand`",
+      "failure_layer": "error"
+    },
+    {
+      "id": "R08",
+      "question": "I live in Aswan and my order is EGP 1,200. How much is shipping and how long will it take?",
+      "language": "english",
+      "expected_answer": "EGP 55 shipping (free only from EGP 1,500), and delivery takes 3 to 6 business days.",
+      "source": "shipping.en.md §3.3; shipping.en.md §2.3",
+      "answerable": true,
+      "retrieved": [
+        "shipping.en.md §3.3 (0.88)",
+        "shipping.en.md §2.3 (0.87)",
+        "shipping.en.md §3.2 (0.87)",
+        "shipping.en.md §3.1 (0.86)",
+        "shipping.en.md §2.2 (0.86)"
+      ],
+      "hit": true,
+      "found": 2,
+      "expected": 2,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "Shipping to Upper Egypt (Aswan) costs EGP 55, and delivery takes 3 to 6 business days.  \n[shipping.en.md §2.3] [shipping.en.md §3.3]",
+      "searched": true,
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The agent’s answer matches the expected facts and is supported by the policy text.",
+      "citation_ok": true,
+      "cited": [
+        "shipping §2.3",
+        "shipping §3.3"
+      ],
+      "failure_layer": ""
+    },
+    {
+      "id": "R09",
+      "question": "My air fryer motor broke after 18 months. Is that covered?",
+      "language": "english",
+      "expected_answer": "Yes. Air fryers have 24 months of warranty on the motor, so a motor failure at 18 months is covered if it is a manufacturing defect.",
+      "source": "warranty.en.md §2.2",
+      "answerable": true,
+      "retrieved": [
+        "warranty.en.md §2.2 (0.87)",
+        "warranty.en.md §2.3 (0.84)",
+        "warranty.en.md §1 (0.83)",
+        "warranty.en.md §3 (0.82)",
+        "returns.en.md §2.3 (0.82)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "Yes, the motor of an air fryer is covered for 24 months, so an 18‑month failure is within the warranty period. [warranty.en.md §2.2] You can contact support with your order ID to open a warranty ticket; a technician will reach out within 3 business days.",
+      "searched": true,
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The agent correctly states that the motor is covered for 24 months and the failure at 18 months is within warranty, and all claims are supported by the policy text.",
+      "citation_ok": true,
+      "cited": [
+        "warranty §2.2"
+      ],
+      "failure_layer": ""
+    },
+    {
+      "id": "R10",
+      "question": "Can I pay for my order in monthly instalments?",
+      "language": "english",
+      "expected_answer": "not in the policies",
+      "source": "",
+      "answerable": false,
+      "retrieved": [
+        "returns.en.md §6.1 (0.81)",
+        "returns.en.md §5 (0.81)",
+        "returns.en.md §4 (0.81)",
+        "shipping.en.md §2.1 (0.81)",
+        "returns.en.md §6.2 (0.81)"
+      ],
+      "error": "RateLimitError: litellm.RateLimitError: RateLimitError: GroqException - {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01kt3shmqne7es1rbpmrdsj7gd` service tier `on_demand`",
+      "failure_layer": "error"
+    }
+  ],
+  "summary": {
+    "questions": 10,
+    "errors": 3,
+    "hit_rate_at_5": 85.7,
+    "mrr": 1.0,
+    "correctness": 85.7,
+    "faithfulness": 85.7,
+    "citation_accuracy": 85.7
+  }
+}
