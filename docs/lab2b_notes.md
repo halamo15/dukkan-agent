@@ -1,6 +1,6 @@
 # Lab 2b notes — plan-and-execute complaints
 
-Team: ____  ·  Model: ____
+Team: _hala___  ·  Model: groq/openai/gpt-oss-20b____
 
 For each complaint, copy the plan from session state (ADK web: the **State** tab, key `plan`) and note what the executor did (the **Trace** / **Events** tab).
 

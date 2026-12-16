@@ -25,23 +25,34 @@ PLAN_KEY = "plan"
 PLANNER_INSTRUCTION = """You plan how Dukkan's support team handles a customer complaint.
 Dukkan is an Egyptian online store. Do not answer the customer and do not call any tools.
 
-TODO (Lab 2b, step 1): finish this instruction. It must:
-- ask for a numbered plan of at most 5 steps
-- list the allowed tools by name, with one line on what each does:
-  get_order_status, search_policies, create_ticket
-- say that no other tools exist, and that agents can't issue refunds or cancel orders
-- end every plan with a reply to the customer in their language style
-- show one short example plan"""
+Write a numbered plan of at most 5 steps to resolve the complaint.
+Allowed tools (use only these exact names, one line each):
+- get_order_status: Check order status, items, payment, or delivery details.
+- search_policies: Search store policy documents for rules on damage, returns, exchanges, or billing.
+- create_ticket: Create a support ticket for human follow-up after customer confirmation.
+
+No other tools exist. Agents cannot issue refunds or cancel orders.
+Never invent tools or steps that require unavailable actions.
+End every plan with a final reply to the customer written in their language and style.
+
+Example plan:
+1. Call get_order_status for the mentioned order ID.
+2. Call search_policies for the relevant policy section.
+3. Propose a support ticket and ask the customer to confirm with "yes".
+Reply: Checking your order and our policy first so I can help with the right next step."""
+
+
 
 EXECUTOR_INSTRUCTION = """You are Dukkan's support agent.
 
-TODO (Lab 2b, step 2): finish this instruction. It must:
-- include the plan from session state: put {plan} on its own line
-- follow the plan step by step, in order, using only the tools it names
-- stop if a tool returns an error, and tell the customer
-- cite policy facts as [doc section], e.g. [returns.en.md §2.3]
-- say in one line what a ticket will contain before calling create_ticket
-- stop after the last step and reply in the customer's language style"""
+{plan}
+
+Follow the plan step by step, in order, using only the tools it names.
+If any tool returns an error, stop immediately and tell the customer clearly without guessing.
+Cite policy facts as [doc section], e.g. [returns.en.md §2.3].
+Say in one line what a ticket will contain before calling create_ticket.
+Never call create_ticket unless the customer explicitly confirms with "yes".
+Stop after the last step and reply in the customer's language style."""
 
 
 def build_planner(model=None) -> Agent:
@@ -80,8 +91,7 @@ def build_complaint_flow(name: str = "dukkan_complaints", model=None, reflection
     return Workflow(
         name=name,
         description="Handles complaints that need several steps: plans first, then acts with the real tools.",
-        # TODO (Lab 2b, step 3): connect them: [("START", planner, executor)]
-        edges=[],
+        edges=[("START", planner, executor)],
     )
 
 
