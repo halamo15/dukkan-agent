@@ -36,42 +36,74 @@ HAND_BACK_RULE = "If the customer asks about something outside your job, transfe
 
 
 def build_order_agent(model=None) -> Agent:
+    resolved_model = model or get_model("SPECIALIST_MODEL")
     return Agent(
         name="order_agent",
-        model=model or get_model("SPECIALIST_MODEL"),
-        description="Answers questions about orders.",
-        instruction="TODO",
-        tools=[],
+        model=resolved_model,
+        description=(
+            "Checks order status, shipping progress, and delivery tracking only (read-only). "
+            "Examples: 'Where is my order DK-10482?', 'DK-10517 فين؟', 'feen el order beta3i'."
+        ),
+        instruction=(
+            "Check order status using get_order_status only and never modify or create records; "
+            "use {current_order?} from session state when the customer refers to their current order.\n"
+            f"{LANGUAGE_RULE}\n"
+            f"{HAND_BACK_RULE}"
+        ),
+        tools=[get_order_status],
     )
 
-
 def build_returns_agent(model=None) -> Agent:
+    resolved_model = model or get_model("SPECIALIST_MODEL")
     return Agent(
         name="returns_agent",
-        model=model or get_model("SPECIALIST_MODEL"),
-        description="Handles returns.",
-        instruction="TODO",
-        tools=[],
+        model=resolved_model,
+        description=(
+            "Handles returns, exchanges, wrong color/size swaps, shipping policy, and warranty questions, "
+            "and creates return requests. Examples: '3ayez arga3 el gazma', 'هل أقدر أرجع منتج اشتريته في التخفيضات؟', "
+            "'How long is the warranty on a mobile phone?', 'el order wesel bas el lon ghalat, 3ayez a3raf eh el 7al'."
+        ),
+        instruction=(
+            "Answer shipping, warranty, and return policy questions via search_policies, and create return or "
+            "exchange requests via create_return_request with confirmation while using {current_order?} when present.\n"
+            f"{LANGUAGE_RULE}\n"
+            f"{HAND_BACK_RULE}"
+        ),
+        tools=[
+            search_policies,
+            FunctionTool(create_return_request, require_confirmation=True),
+        ],
     )
 
 
 def build_complaints_agent(model=None) -> Agent:
+    resolved_model = model or get_model("SPECIALIST_MODEL")
+    complaint_flow_tool = build_complaint_flow(name="complaint_flow", model=resolved_model)
     return Agent(
         name="complaints_agent",
-        model=model or get_model("SPECIALIST_MODEL"),
-        description="Handles complaints.",
-        instruction="TODO",
-        tools=[],
+        model=resolved_model,
+        description=(
+            "Handles customer complaints, damaged boxes, rude service, double charges, and support tickets. "
+            "Examples: 'The courier was rude and my box was crushed', 'I was charged twice for DK-10533', "
+            "'عندي شكوى', '3andi shekwa'."
+        ),
+        instruction=(
+            "Run complaint_flow to investigate customer complaints and create_ticket support tickets when needed, "
+            "using {current_order?} from session state when available.\n"
+            f"{LANGUAGE_RULE}\n"
+            f"{HAND_BACK_RULE}"
+        ),
+        tools=[complaint_flow_tool],
     )
-
 
 # TODO (Lab 2c, step 2): write the coordinator's instruction. It must:
 #   - read the message and transfer to exactly one specialist
 #   - never answer order or policy questions itself ("you never answer; you only route")
 #   - route by meaning in English, Arabic, Egyptian dialect and Franco-Arabic
 #   - ask one clarifying question if it really can't tell (stretch task)
-COORDINATOR_INSTRUCTION = """You are the front desk of Dukkan's customer support."""
-
+COORDINATOR_INSTRUCTION =  """You are the router for Dukkan customer support.
+Read the customer's message by meaning across English, Arabic, Egyptian dialect, and Franco-Arabic, and transfer to exactly one specialist (order_agent, returns_agent, or complaints_agent) using transfer_to_agent.
+You never answer order, policy, return, or complaint questions yourself; you only route, except if the message is genuinely ambiguous, where you ask one short clarifying question in the customer's language style before routing."""
 
 def build_coordinator(model=None, specialist_model=None) -> Agent:
     return Agent(
